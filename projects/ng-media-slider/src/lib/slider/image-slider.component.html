@@ -1,0 +1,130 @@
+<div
+  class="ng-image-slider"
+  [attr.role]="ariaLabel() ? 'region' : 'group'"
+  aria-roledescription="carousel"
+  [attr.aria-label]="ariaLabel() || 'Image slider'"
+  [style.height.px]="metrics().tileHeight"
+>
+  <div class="ng-image-slider-container">
+    <div class="main" #sliderMain [style.height.px]="metrics().tileHeight" (scroll)="onMainScroll($event)">
+      @if (tiles().length) {
+        <div
+          class="main-inner"
+          [class.with-ng-main-pagination]="paginationShow()"
+          [style.width.px]="metrics().trackWidth"
+          [style.transform]="'translate3d(' + position() + 'px, 0, 0)'"
+          [style.transition]="transition()"
+          (pointerdown)="onPointerDown($event)"
+          (pointerup)="onPointerUp($event)"
+          (pointercancel)="onPointerCancel()"
+        >
+          @for (tile of tiles(); track tile.key) {
+            <div
+              class="img-div"
+              role="button"
+              [class.image-popup]="imagePopup()"
+              [class.selected-image]="activeIndex() === tile.index"
+              [style.width.px]="metrics().tileWidth"
+              [style.margin-left.px]="metrics().space"
+              [style.margin-right.px]="metrics().space"
+              [attr.tabindex]="tile.inView ? 0 : -1"
+              [attr.aria-hidden]="tile.inView ? null : 'true'"
+              [attr.aria-label]="tile.label"
+              (click)="imageOnClick(tile.index)"
+              (keydown)="onTileKeydown($event, tile.index)"
+            >
+              <div class="custom-image-main">
+                @if (tile.kind === 'video') {
+                  <video
+                    class="video"
+                    [class.ratio]="manageImageRatio()"
+                    [src]="tile.src"
+                    preload="metadata"
+                    muted
+                    playsinline
+                    aria-hidden="true"
+                  ></video>
+                } @else {
+                  <img
+                    class="image"
+                    draggable="false"
+                    [class.ratio]="manageImageRatio()"
+                    [src]="tile.src"
+                    [alt]="tile.alt"
+                    [attr.title]="tile.title || null"
+                    [attr.loading]="lazyLoading() ? 'lazy' : null"
+                    (error)="onImageError($event)"
+                  />
+                }
+                @if (tile.isVideo) {
+                  <span class="youtube-icon" aria-hidden="true"></span>
+                }
+              </div>
+              @if (tile.caption) {
+                <!-- Already part of the tile's accessible name. -->
+                <div class="caption" aria-hidden="true" [attr.dir]="direction()">{{ tile.caption }}</div>
+              }
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="ng-image-slider-error"><span class="ng-image-slider-loader"></span></div>
+      }
+
+      @if (showArrow() && count() > 1) {
+        <button
+          type="button"
+          class="prev icons prev-icon"
+          [class.disable]="arrows().prevDisable"
+          [attr.aria-disabled]="arrows().prevDisable"
+          [attr.aria-label]="prevLabel()"
+          (click)="prev()"
+        >
+          <span aria-hidden="true">&lsaquo;</span>
+        </button>
+        <button
+          type="button"
+          class="next icons next-icon"
+          [class.disable]="arrows().nextDisable"
+          [attr.aria-disabled]="arrows().nextDisable"
+          [attr.aria-label]="nextLabel()"
+          (click)="next()"
+        >
+          <span aria-hidden="true">&rsaquo;</span>
+        </button>
+      }
+    </div>
+
+    @if (tiles().length && paginationShow()) {
+      <div class="ng-main-pagination" aria-hidden="true">{{ visible() + 1 }} of {{ count() }}</div>
+    }
+    <!-- Announces the position after user moves; silent while autoplay runs (WAI carousel pattern). -->
+    <span class="nms-visually-hidden" [attr.aria-live]="autoplayActive() ? 'off' : 'polite'" aria-atomic="true">
+      @if (count() && !animating()) {
+        {{ visible() + 1 }} of {{ count() }}
+      }
+    </span>
+  </div>
+</div>
+
+@if (lightboxOpen()) {
+  <nms-lightbox
+    [items]="items()"
+    [startIndex]="lightboxIndex()"
+    [infinite]="infinite()"
+    [animationSpeed]="animationSpeed()"
+    [arrowKeyMove]="arrowKeyMove()"
+    [videoAutoPlay]="videoAutoPlay()"
+    [showVideoControls]="showVideoControls()"
+    [direction]="direction()"
+    [paginationShow]="paginationShow()"
+    [fallbackImage]="fallbackImage().image"
+    [altFallbackToTitle]="altFallbackToTitle()"
+    [reducedMotion]="reducedMotion()"
+    [closeLabel]="closeLabel()"
+    [prevLabel]="prevLabel()"
+    [nextLabel]="nextLabel()"
+    (arrowClick)="lightboxArrowClick.emit($event)"
+    (closed)="onLightboxClosed()"
+  />
+}

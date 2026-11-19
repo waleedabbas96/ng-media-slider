@@ -1,0 +1,43 @@
+name: Release
+
+# Publishes to npm when a version tag is pushed, e.g. `git tag v1.0.0 && git push origin v1.0.0`.
+# Before the first automated release, either configure npm trusted publishing for
+# waleedabbas96/ng-media-slider and this workflow (no token needed), or add an npm
+# automation token as the NPM_TOKEN repository secret. ("repository" in
+# projects/ng-media-slider/package.json already points here; npm provenance checks it.)
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write # npm provenance / trusted publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Tag matches package version
+        run: |
+          version=$(node -p "require('./projects/ng-media-slider/package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version v$version" && exit 1
+          fi
+      - run: npm run lint
+      - run: npm run build:lib
+      - run: npm run test:ci
+      - run: npm run test:parity
+      - run: npm run build:demo
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: npm publish ./dist/ng-media-slider --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

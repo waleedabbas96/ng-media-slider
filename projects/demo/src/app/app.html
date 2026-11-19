@@ -1,0 +1,34 @@
+<main class="demo">
+  <h1>ng-media-slider demo</h1>
+
+  <section>
+    <h2>Finite, with pagination</h2>
+    <ng-image-slider
+      [images]="images()"
+      [paginationShow]="true"
+      [imageSize]="{ width: 240, height: 200, space: 4 }"
+      (imageClick)="lastClicked.set($event)"
+      (arrowClick)="lastArrow.set($event)"
+    />
+    <p data-testid="last-clicked">Last clicked: {{ lastClicked() ?? 'none' }}</p>
+    <p data-testid="last-arrow">Last arrowClick: {{ lastArrow() ? lastArrow()!.action + ' prev=' + lastArrow()!.prevDisable + ' next=' + lastArrow()!.nextDisable : 'none' }}</p>
+    <button type="button" (click)="addImage()">Add an image</button>
+  </section>
+
+  <section>
+    <h2>Infinite, autoplay every 2 s, slides 2 at a time</h2>
+    <ng-image-slider
+      [images]="images()"
+      [infinite]="true"
+      [autoSlide]="{ interval: 2, stopOnHover: true }"
+      [slideImage]="2"
+      [animationSpeed]="0.6"
+      [imageSize]="{ width: '25%', height: 180, space: 3 }"
+    />
+  </section>
+
+  <section dir="rtl" lang="ar" data-testid="rtl">
+    <h2>صفحة من اليمين إلى اليسار (RTL page)</h2>
+    <ng-image-slider [images]="images()" [paginationShow]="true" direction="rtl" />
+  </section>
+</main>

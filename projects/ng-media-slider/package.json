@@ -1,0 +1,39 @@
+{
+  "name": "ng-media-slider",
+  "version": "1.0.0",
+  "description": "Responsive Angular image and video slider with lightbox (images, base64, MP4/WebM, YouTube). Drop-in successor to ng-image-slider and ng-image-slider-v16 for Angular 20, 21 and 22, zoneless or zone.js, with SSR.",
+  "keywords": [
+    "angular",
+    "image slider",
+    "video slider",
+    "carousel",
+    "lightbox",
+    "youtube",
+    "signals",
+    "zoneless",
+    "ssr",
+    "ng-image-slider",
+    "slider",
+    "angular 20",
+    "angular 21",
+    "angular 22"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waleedabbas96/ng-media-slider.git",
+    "directory": "projects/ng-media-slider"
+  },
+  "homepage": "https://github.com/waleedabbas96/ng-media-slider#readme",
+  "bugs": {
+    "url": "https://github.com/waleedabbas96/ng-media-slider/issues"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=20.0.0 <23.0.0",
+    "@angular/core": ">=20.0.0 <23.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

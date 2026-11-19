@@ -1,0 +1,256 @@
+// Lightbox styles ported from ng-image-slider@10.0.0 (MIT, (c) 2018 sanjay verma).
+// Class names and selectors are kept so consumer overrides still apply.
+// Changes: native <dialog> reset, flex track moved with transform (no per-slide width),
+// <button> arrows/close reset, absolute spinner overlay, focus outlines.
+@use '../styles/assets' as assets;
+
+.ng-image-fullscreen-view {
+
+  // <dialog> reset: fill the viewport like the original fixed overlay.
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  z-index: 1031;
+  background-color: #0009;
+  color: var(--nms-lightbox-color, #fff);
+  overflow: hidden;
+  text-align: center;
+
+  &::backdrop {
+    background-color: #0009;
+  }
+
+  &:not([open]) {
+    display: none;
+  }
+
+  .lightbox-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--nms-lightbox-background, #1f1f1f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &.ng-ligthbox-pagination {
+      height: calc(100% - 30px);
+    }
+
+    .lightbox-div {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #00000059;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+
+      .pre-loader {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+
+        .mnml-spinner {
+          // Inherited from the slider (the lightbox renders inside it), so the GIF ships once.
+          background-image: var(--nms-loader);
+          background-repeat: no-repeat;
+          background-position: center center;
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .lightbox-image-main {
+        // Same reason as the slider track: keep the translateX maths left-to-right on RTL pages.
+        direction: ltr;
+        display: flex;
+        height: 100%;
+        touch-action: pan-y;
+        will-change: transform;
+
+        .lightbox-image {
+          flex: 0 0 100%;
+          width: 100%;
+          height: 100%;
+          position: relative;
+
+          .custom-image-main {
+            display: block;
+            width: 100%;
+            height: 100%;
+
+            img {
+              width: auto;
+              height: auto;
+              max-height: 100%;
+              max-width: 100%;
+              position: absolute;
+              z-index: 11;
+              margin: auto;
+              inset: 0;
+            }
+
+            iframe {
+              inset: 0;
+              margin: auto;
+              width: 100%;
+              height: 100%;
+              border: 0;
+              position: absolute;
+              z-index: 11;
+            }
+
+            video {
+              position: absolute;
+              inset: 0;
+              margin: auto;
+              width: 100%;
+              height: 100%;
+              border: 0;
+              z-index: 11;
+            }
+          }
+        }
+      }
+
+      .caption {
+        position: absolute;
+        z-index: 11;
+        top: 0;
+        margin: auto;
+        padding: 5px;
+        color: #fff;
+        background-color: #00000059;
+        max-width: 100%;
+        left: 0;
+        right: 0;
+
+        &.show {
+          display: block;
+        }
+
+        &.hide {
+          display: none;
+        }
+      }
+
+      .next,
+      .prev {
+        appearance: none;
+        border: 0;
+        padding: 0;
+        font-family: inherit;
+
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        background-color: #fff;
+        border-radius: 50%;
+        cursor: pointer;
+        margin-top: -16px;
+        width: 38px;
+        height: 38px;
+        font-size: 35px;
+        z-index: 12;
+        line-height: 30px;
+        color: #000;
+        transition: all 0.3s ease-in-out;
+
+        span {
+          display: block;
+          line-height: 30px;
+        }
+
+        &:hover {
+          background-color: #d4cdcd;
+        }
+
+        &.disable {
+          color: #bbb;
+          background-color: #fff;
+          cursor: default;
+        }
+      }
+
+      .prev {
+        left: 10px;
+        right: auto;
+      }
+    }
+
+    .close {
+      appearance: none;
+      border: 0;
+      background-image: assets.$nms-close-icon;
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 32px;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: #000;
+      background-color: #fff;
+      padding: 0;
+      opacity: 1;
+      border-radius: 50%;
+      height: 36px;
+      width: 36px;
+      z-index: 12;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .next,
+    .prev,
+    .close {
+      &:focus-visible {
+        outline: 3px solid var(--nms-focus-color, #1a73e8);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .close-outside {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .invalid-msg {
+    color: #fff;
+    font-size: 18px;
+    position: absolute;
+    top: 45%;
+    left: 0;
+    right: 0;
+  }
+
+  .popup-pagination {
+    background-color: var(--nms-lightbox-background, #1f1f1f);
+    color: #fff;
+    position: absolute;
+    height: 30px;
+    width: 100%;
+    text-align: center;
+    bottom: 0;
+    font-size: 16px;
+    line-height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-image-fullscreen-view .lightbox-wrapper .lightbox-div .lightbox-image-main {
+    transition: none !important;
+  }
+}

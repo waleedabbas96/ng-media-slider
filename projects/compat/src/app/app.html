@@ -1,0 +1,39 @@
+<h2>Images</h2>
+<ng-image-slider [images]="imageObject" #nav></ng-image-slider>
+
+<h2>Videos</h2>
+<ng-image-slider [images]="videoObject"></ng-image-slider>
+
+<h2>Every documented input and output</h2>
+<ng-image-slider
+  id="all-inputs"
+  [images]="imageObject"
+  [fallbackImage]="{ image: './slider/mainImage.jpg', thumbImage: './slider/thumbImage.jpg' }"
+  [infinite]="true"
+  [imagePopup]="true"
+  [animationSpeed]="0.5"
+  [slideImage]="1"
+  [imageSize]="{ width: '400px', height: '300px', space: 4 }"
+  [manageImageRatio]="true"
+  [autoSlide]="{ interval: 2, stopOnHover: false }"
+  [showArrow]="true"
+  [arrowKeyMove]="true"
+  [videoAutoPlay]="false"
+  [showVideoControls]="true"
+  [direction]="'rtl'"
+  [slideOrderType]="'DESC'"
+  [lazyLoading]="true"
+  [defaultActiveImage]="1"
+  [paginationShow]="true"
+  (imageClick)="imageClickHandler($event)"
+  (arrowClick)="arrowClickHandler($event)"
+  (lightboxClose)="lightboxClose()"
+  (lightboxArrowClick)="lightboxArrowClickHandler($event)"
+></ng-image-slider>
+
+<h2>Other documented forms</h2>
+<ng-image-slider [images]="imageObject" [imageSize]="{ width: '20%', height: '20%' }" [autoSlide]="1"></ng-image-slider>
+<ng-image-slider [images]="imageObject" [imageSize]="{ space: 4 }" [autoSlide]="true" [direction]="'auto'"></ng-image-slider>
+
+<h2>Custom navigation</h2>
+<sample></sample>

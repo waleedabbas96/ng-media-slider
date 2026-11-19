@@ -1,0 +1,76 @@
+<dialog
+  tabindex="-1"
+  #dialog
+  class="ng-image-fullscreen-view"
+  aria-roledescription="image viewer"
+  [attr.aria-label]="caption() || null"
+  (keydown)="onKeydown($event)"
+  (cancel)="onCancel($event)"
+>
+  <div class="lightbox-wrapper" [class.ng-ligthbox-pagination]="paginationShow()">
+    <button type="button" class="close" [attr.aria-label]="closeLabel()" (click)="close()"></button>
+    <div class="lightbox-div">
+      @if (showSpinner()) {
+        <div class="pre-loader" aria-hidden="true"><div class="mnml-spinner"></div></div>
+      }
+      <div
+        class="lightbox-image-main"
+        [style.transform]="'translate3d(' + -index() * 100 + '%, 0, 0)'"
+        [style.transition]="transition()"
+        (pointerdown)="onPointerDown($event)"
+        (pointerup)="onPointerUp($event)"
+        (pointercancel)="onPointerCancel()"
+      >
+        @for (slide of slides(); track $index; let i = $index) {
+          <div
+            class="lightbox-image"
+            [attr.id]="'ng-lightbox-image-' + i"
+            [attr.aria-hidden]="i === index() ? null : 'true'"
+            [attr.inert]="i === index() ? null : ''"
+          >
+            <div class="close-outside" (click)="onBackdropClick(slide.isVideo)" aria-hidden="true"></div>
+            @if (isNear(i)) {
+              <nms-media
+                [src]="slide.src"
+                [active]="i === index()"
+                [autoplay]="videoAutoPlay()"
+                [controls]="showVideoControls()"
+                [alt]="slide.alt"
+                [title]="slide.title"
+                [direction]="direction()"
+                [fallback]="fallbackImage()"
+                (ready)="markLoaded(i)"
+              />
+            }
+          </div>
+        }
+      </div>
+      <div class="caption" [class.show]="!!caption()" [class.hide]="!caption()" [attr.dir]="direction()">{{ caption() }}</div>
+      @if (total() > 1) {
+        <button
+          type="button"
+          class="prev icons prev-icon"
+          [class.disable]="arrows().prevDisable"
+          [attr.aria-disabled]="arrows().prevDisable"
+          [attr.aria-label]="prevLabel()"
+          (click)="prev()"
+        >
+          <span aria-hidden="true">&lsaquo;</span>
+        </button>
+        <button
+          type="button"
+          class="next icons next-icon"
+          [class.disable]="arrows().nextDisable"
+          [attr.aria-disabled]="arrows().nextDisable"
+          [attr.aria-label]="nextLabel()"
+          (click)="next()"
+        >
+          <span aria-hidden="true">&rsaquo;</span>
+        </button>
+      }
+    </div>
+  </div>
+  @if (paginationShow()) {
+    <div class="popup-pagination" aria-live="polite">{{ index() + 1 }} of {{ total() }}</div>
+  }
+</dialog>
