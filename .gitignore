@@ -52,3 +52,11 @@ Thumbs.db
 
 # Locally packed builds for trying in other apps
 /release
+
+# Internal planning notes and working material (kept locally, not published)
+/PLAN.md
+/plan_both_pkg.md
+/reference/
+
+# Local Claude Code settings
+/.claude/

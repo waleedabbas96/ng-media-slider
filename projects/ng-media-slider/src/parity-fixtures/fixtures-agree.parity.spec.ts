@@ -1,5 +1,5 @@
-// Checks the claim in plan_both_pkg.md §2 that the two original packages behave the same
-// except for the listed differences. If a re-recording changes this, the plan needs updating.
+// Checks that the two original packages behave the same
+// except for the listed differences (fallbackImage and the v16 position offset).
 
 import { v10, v16 } from './fixtures';
 

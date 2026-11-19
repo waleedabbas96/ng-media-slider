@@ -1,6 +1,6 @@
 // Apps style the originals through global class names, so every class used in the original
 // templates must still appear. The list below is every class in the templates of both
-// ng-image-slider@10 and ng-image-slider-v16 (they are identical; see reference/).
+// ng-image-slider@10 and ng-image-slider-v16 (identical in both).
 import { TestBed } from '@angular/core/testing';
 import { NgImageSliderComponent } from '../slider/image-slider.component';
 
