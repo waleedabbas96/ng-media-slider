@@ -29,7 +29,7 @@ jobs:
       # Browser tests against the server-rendered demo: hydration, console errors, axe, RTL, focus.
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
-      - run: npm pack ./dist/ng-media-slider --pack-destination ./artifacts
+      - run: mkdir -p artifacts && npm pack ./dist/ng-media-slider --pack-destination ./artifacts
       - uses: actions/upload-artifact@v4
         with:
           name: package
